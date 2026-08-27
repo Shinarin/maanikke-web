@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="./images/logo.ico" />
+    <meta
+      name="description"
+      content="MaaNikke —— 《胜利女神：NIKKE》国服每日任务自动化工具。基于 MaaFramework 图像识别，一键完成每日日常；配合任务计划程序，到点自动开工。免去重复操作，真正的解放自己。"
+    />
+    <title>MaaNikke · 《胜利女神：NIKKE》每日任务自动化</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./assets/style.css" />
+  </head>
+  <body>
+    <!-- ================= 声明条（置顶） ================= -->
+    <div class="notice-strip">
+      <div class="container">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+          <line x1="12" y1="9" x2="12" y2="13" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <p>
+          本项目仅供学习与技术交流，与《胜利女神：NIKKE》官方无任何关联；使用本工具产生的一切后果由使用者自行承担。
+          <a href="#disclaimer">阅读完整声明</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ================= 导航 ================= -->
+    <header class="nav" id="nav">
+      <div class="container nav-inner">
+        <a class="nav-logo" href="#top" aria-label="返回顶部">
+          <img src="./images/logo.ico" alt="MaaNikke Logo" />
+          <span>
+            <span class="name">MaaNikke</span><br />
+            <span class="tag">NIKKE 每日任务自动化</span>
+          </span>
+        </a>
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#prerequisites">使用前必读</a>
+          <a href="#quickstart">快速上手</a>
+          <a href="#plans">使用方案</a>
+          <a href="#features">功能一览</a>
+          <a href="#faq">常见问题</a>
+          <a href="#changelog">更新日志</a>
+        </nav>
+        <a
+          class="btn btn-primary btn-sm nav-cta"
+          href="https://github.com/Shinarin/MaaNikke/releases/latest"
+          target="_blank"
+          rel="noopener"
+          >下载最新版</a
+        >
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="打开菜单"
+          aria-expanded="false"
+        >
+          <span></span>
+        </button>
+      </div>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#prerequisites">使用前必读</a>
+      <a href="#quickstart">快速上手</a>
+      <a href="#plans">使用方案</a>
+      <a href="#files">程序组成</a>
+      <a href="#features">功能一览</a>
+      <a href="#faq">常见问题</a>
+      <a href="#changelog">更新日志</a>
+      <a
+        class="btn btn-primary"
+        href="https://github.com/Shinarin/MaaNikke/releases/latest"
+        target="_blank"
+        rel="noopener"
+        >下载最新版</a
+      >
+    </div>
+
+    <main>
+      <!-- ================= Hero ================= -->
+      <section class="hero" id="top">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-half hero-half-l"><img src="./images/section-battle.jpg" alt="" /></div>
+          <div class="hero-half hero-half-r"><img src="./images/hero.jpg" alt="" /></div>
+        </div>
+        <div class="hero-veil"></div>
+        <div class="container hero-content">          <p class="hero-eyebrow">
+            <span class="dot"></span>开源免费 · 基于 MaaFramework 图像识别
+          </p>
+          <h1 class="hero-title">
+            每日任务，<br />交给 <span class="accent">MaaNikke</span>
+          </h1>
+          <p class="hero-sub">
+            《胜利女神：NIKKE》国服每日任务自动化工具。从登录奖励到竞技场、从派遣到爬塔
+            —— 设置一次，每天到点自动完成全部日常，从琐碎的点点点中解放出来，享受人生。
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn btn-primary"
+              href="https://github.com/Shinarin/MaaNikke/releases/latest"
+              target="_blank"
+              rel="noopener"
+              >前往 GitHub 下载最新版 <span class="arr">→</span></a
+            >
+            <a class="btn btn-ghost" href="#quickstart">查看使用指南</a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip">GPL-3.0 开源</span>
+            <span class="chip">WeGame 国服桌面端</span>
+            <span class="chip">Windows 10 / 11（64 位）</span>
+            <span class="chip">Python 3.10+</span>
+          </div>
+        </div>
+        <div class="scroll-hint">向下滚动</div>
+      </section>
+
+      <!-- ================= 使用前必读 ================= -->
+      <section class="section" id="prerequisites">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">01 · 使用前必读</p>
+            <h2 class="section-title">先确认它适合你</h2>
+            <p class="section-desc">
+              本程序未考虑到过于复杂的场景，定位是<span class="marker">免去每日任务的重复操作</span>。花一分钟看完本节，能避开绝大多数问题。
+            </p>
+          </div>
+
+          <div class="audience-grid">
+            <div class="audience-card reveal">
+              <p class="num">适合</p>
+              <h3>绝大部分「养老号」</h3>
+              <p>功能已解锁、日常稳定的账号，交给它每天自动跑完每日任务即可。</p>
+            </div>
+            <div class="audience-card reveal" style="--reveal-delay: 0.08s">
+              <p class="num">暂缓</p>
+              <h3>开荒阶段请勿使用</h3>
+              <p>仍处于开荒阶段、功能未解锁或关卡打不过的话，建议暂时不要使用。</p>
+            </div>
+            <div class="audience-card reveal" style="--reveal-delay: 0.16s">
+              <p class="num">定位</p>
+              <h3>免去重复，而非代练</h3>
+              <p>若希望培养顶级战力号，还请多上线微操 —— 它只负责把重复劳动收走。</p>
+            </div>
+          </div>
+
+          <div class="req-grid">
+            <div class="req-card reveal">
+              <h3>环境要求</h3>
+              <ul class="req-list">
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  <span><b>Windows 10 / 11（64 位）</b>，NIKKE <b>国服桌面端</b>，账号由 <b>WeGame</b> 登录启动。</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  <span><b>必须安装 Python 3.10 及以上</b>，安装时务必勾选 <b>"Add Python to PATH"</b>，否则 agent 无法启动。<a href="https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe" target="_blank" rel="noopener">下载 Python 3.13.13</a></span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  <span>首次启动 agent 会自动安装 <code>maafw==5.10.2</code> 与 <code>Pillow</code>（需要联网，网络不佳自动切换清华镜像源；已有其他 5.x 版本 maafw 会直接复用）。</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  <span><code>MaaNikke.exe</code> 及各启动脚本均需右键以<b>管理员身份</b>运行。</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  <span>方案 B（全程自动化）还需安装 <a href="https://www.autohotkey.com/" target="_blank" rel="noopener"><b>AutoHotkey 2.0</b></a>。</span>
+                </li>
+              </ul>
+            </div>
+            <figure class="req-visual art-card reveal" style="margin: 0; --reveal-delay: 0.1s">
+              <img src="./images/section-daily.jpg" alt="日常插画" loading="lazy" />
+              <figcaption>日常交给它，时间还给你</figcaption>
+            </figure>
+          </div>
+
+          <p class="eyebrow reveal" style="margin-bottom: 22px">游戏内设置 · 务必完成</p>
+          <div class="settings-grid">
+            <div class="setting-card reveal">
+              <div class="shot">
+                <img src="./images/setting-battle.png" alt="过场动画设置：技能过场动画设定改为播放简化版" loading="lazy" />
+              </div>
+              <div class="body">
+                <p class="step-tag">设置 1</p>
+                <h4>过场动画简化</h4>
+                <p>技能过场动画设定改为「播放简化版」或「关闭」。</p>
+              </div>
+            </div>
+            <div class="setting-card reveal" style="--reveal-delay: 0.08s">
+              <div class="shot">
+                <img src="./images/setting-graphics.png" alt="画质设置" loading="lazy" />
+              </div>
+              <div class="body">
+                <p class="step-tag">设置 2</p>
+                <h4>画质修改 <span class="must">（务必！！）</span></h4>
+                <p>按图示修改画质。程序基于图像识别工作，画质直接决定识别效果。</p>
+              </div>
+            </div>
+            <div class="setting-card reveal" style="--reveal-delay: 0.16s">
+              <div class="shot">
+                <img src="./images/setting-wallpaper.png" alt="动态壁纸播放设置" loading="lazy" />
+              </div>
+              <div class="body">
+                <p class="step-tag">设置 3</p>
+                <h4>关闭动态壁纸</h4>
+                <p>建议关闭动态壁纸播放，防止莫名其妙的 Bug 出现。</p>
+              </div>
+            </div>
+            <div class="setting-card text-only reveal">
+              <div class="body">
+                <p class="step-tag">设置 4</p>
+                <h4>先手动完成一次每日</h4>
+                <p>在使用 MaaNikke 前，请先手动完成过一次每日任务。</p>
+              </div>
+            </div>
+            <div class="setting-card text-only reveal" style="--reveal-delay: 0.08s">
+              <div class="body">
+                <p class="step-tag">设置 5</p>
+                <h4>战斗模式默认开启自动</h4>
+                <p>务必确认游戏内战斗模式默认设置为「自动」。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 快速上手 ================= -->
+      <section class="section section-alt" id="quickstart">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">02 · 快速上手</p>
+            <h2 class="section-title">三步，十分钟搞定</h2>
+            <p class="section-desc">
+              完整程序（含 GUI，解压即用）请前往 Releases 下载；GitHub 仓库仅包含自定义层源码，适合二次开发或手动更新。
+            </p>
+          </div>
+
+          <div class="qs-steps">
+            <div class="qs-step reveal">
+              <p class="qs-num">1</p>
+              <h3>下载并安装</h3>
+              <p>
+                前往 Releases 下载最新版压缩包，解压到任意目录（建议路径不要嵌套太多层）。
+                随后安装 <b>Python 3.10+</b>，安装时务必勾选 <b>"Add Python to PATH"</b>。
+              </p>
+              <pre class="codeblock"><code><span class="c"># 解压后的目录（节选）</span>
+MaaNikke/
+├─ MaaNikke.exe       <span class="c">← GUI 主程序，右键管理员运行</span>
+├─ autoMaaNikke.bat   <span class="c">← 全自动方案入口</span>
+├─ startnikke.ahk     <span class="c">← WeGame 拉起游戏</span>
+├─ agent / resource / interface.json
+└─ …</code></pre>
+              <div class="qs-links">
+                <a class="link-pill" href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">前往 Releases 下载 ↗</a>
+                <a class="link-pill" href="https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe" target="_blank" rel="noopener">Python 3.13 下载 ↗</a>
+              </div>
+            </div>
+            <div class="qs-step reveal" style="--reveal-delay: 0.08s">
+              <p class="qs-num">2</p>
+              <h3>完成游戏内设置</h3>
+              <p>
+                程序基于图像识别工作，正确的游戏内设置是稳定运行的关键：过场动画简化、
+                画质调整、关闭动态壁纸，并<b>先手动完成过一次每日任务</b>、确认战斗模式默认开启自动。
+              </p>
+              <p>若双击 <code>MaaNikke.exe</code> 无法启动（提示缺少 dll / 运行时），以管理员身份运行
+                <code>DependencySetup_依赖库安装_win.bat</code>，装完<b>重启电脑</b>再试。</p>
+              <div class="qs-links">
+                <a class="link-pill" href="#prerequisites">查看设置详情</a>
+                <a class="link-pill" href="#faq">打不开？看常见问题</a>
+              </div>
+            </div>
+            <div class="qs-step reveal" style="--reveal-delay: 0.16s">
+              <p class="qs-num">3</p>
+              <h3>选择你的运行方案</h3>
+              <p>
+                想随用随开，选<b>方案 A · 手动版</b>；想彻底躺平、到点自动开工，选<b>方案 B · 全程自动化</b>
+                —— 配合 Windows 任务计划程序实现定时无人值守。
+              </p>
+              <div class="qs-links">
+                <a class="link-pill" href="#plans">对比两种方案</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-blue reveal" style="margin-top: 28px">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+            <p><b>版本更新方式：</b>替换 <code>agent</code>、<code>interface.json</code>、<code>resource</code> 这三个文件即可（建议先删除原文件再复制）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 使用方案 ================= -->
+      <section class="section" id="plans">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">03 · 使用方案</p>
+            <h2 class="section-title">两种方案，各取所需</h2>
+            <p class="section-desc">随用随开的手动版，或到点自动开工的全程自动化。</p>
+          </div>
+
+          <div class="tabs reveal" role="tablist" aria-label="使用方案切换">
+            <button class="tab active" id="tabA" role="tab" aria-selected="true" aria-controls="panelA">
+              方案 A · 手动版 <span class="tab-tag">简单</span>
+            </button>
+            <button class="tab" id="tabB" role="tab" aria-selected="false" aria-controls="panelB">
+              方案 B · 全程自动化 <span class="tab-tag">推荐</span>
+            </button>
+          </div>
+
+          <!-- 方案 A -->
+          <div class="tab-panel active" id="panelA" role="tabpanel" aria-labelledby="tabA">
+            <div class="plan-a-grid">
+              <div class="plan-a-step reveal">
+                <span class="n">1</span>
+                <h4>启动游戏</h4>
+                <p>自行打开 <b>WeGame</b>，启动 NIKKE 并进入游戏大厅。</p>
+              </div>
+              <div class="plan-a-step reveal" style="--reveal-delay: 0.06s">
+                <span class="n">2</span>
+                <h4>管理员运行</h4>
+                <p>右键以<b>管理员身份</b>运行 <code>MaaNikke.exe</code>。</p>
+              </div>
+              <div class="plan-a-step reveal" style="--reveal-delay: 0.12s">
+                <span class="n">3</span>
+                <h4>勾选任务</h4>
+                <p>在任务列表勾选要执行的任务（默认已勾选全部日常项），点击开始。</p>
+              </div>
+              <div class="plan-a-step reveal" style="--reveal-delay: 0.18s">
+                <span class="n">4</span>
+                <h4>坐等完成</h4>
+                <p>去吃早 / 晚餐，回来后任务即自动完成。</p>
+              </div>
+            </div>
+            <div class="callout callout-blue reveal">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
+              <p>适合偶尔使用、人在电脑旁的场景 —— 动动手指，剩下的交给 MaaNikke。</p>
+            </div>
+          </div>
+
+          <!-- 方案 B -->
+          <div class="tab-panel" id="panelB" role="tabpanel" aria-labelledby="tabB">
+            <div class="plan-b-head">
+              <div class="flowchain reveal">
+                <h3>整体启动链</h3>
+                <div class="flow-node">
+                  <p class="fn-file">autoMaaNikke.bat / .py</p>
+                  <p class="fn-desc">一键全流程入口 · 管理员运行，二选一</p>
+                </div>
+                <div class="flow-link">① 调用</div>
+                <div class="flow-node">
+                  <p class="fn-file">startnikke.ahk</p>
+                  <p class="fn-desc">定位 WeGame 启动器 → 打开 WeGame → 点击「启动」→ 等待 nikke.exe 出现</p>
+                </div>
+                <div class="flow-link">② 每 10 秒检查 nikke.exe，不在则重跑一次 ahk</div>
+                <div class="flow-node">
+                  <p class="fn-file">nikke.exe</p>
+                  <p class="fn-desc">确认游戏在运行</p>
+                </div>
+                <div class="flow-link">③ 启动</div>
+                <div class="flow-node">
+                  <p class="fn-file">MaaNikke.exe</p>
+                  <p class="fn-desc">GUI 自动开始执行你勾选的任务列表</p>
+                </div>
+                <div class="flow-link">④ 每 10 秒守候，直到其退出（任务跑完自动关闭）→ 脚本结束</div>
+              </div>
+              <figure class="plan-b-side art-card reveal" style="margin: 0; --reveal-delay: 0.1s">
+                <img src="./images/section-battle.jpg" alt="自动战斗插画" loading="lazy" />
+                <figcaption>电脑开着，每日自动跑完</figcaption>
+              </figure>
+            </div>
+
+            <div class="planb-steps">
+              <div class="planb-step reveal">
+                <span class="n">1</span>
+                <div>
+                  <h4>安装 AutoHotkey 2.0</h4>
+                  <p>全自动方案依赖 AutoHotkey 启动游戏。注意必须是 <b>v2 版本</b> —— <code>startnikke.ahk</code> 使用 v2 语法。
+                    <a href="https://www.autohotkey.com/" target="_blank" rel="noopener">前往官网下载 ↗</a></p>
+                </div>
+              </div>
+
+              <div class="planb-step reveal">
+                <span class="n">2</span>
+                <div>
+                  <h4>配置 MaaNikke 启动行为</h4>
+                  <p>打开 <code>MaaNikke.exe</code>，进入 <b>设置 → 启动设置 → 启动后操作</b>，勾选 <b>「仅启动脚本」</b>。
+                    （因为 NIKKE 必须由 WeGame 启动，此处选择「启动游戏」无效；游戏的拉起由 <code>startnikke.ahk</code> 负责。）</p>
+                  <p><b>可选 · 更省心：</b>将 <b>「结束后操作」</b>设为 <b>「关闭目标程序和本程序」</b> —— 任务跑完后 GUI 自动关闭游戏和自己，
+                    脚本检测到退出后随之结束，定时任务完整闭环。</p>
+                  <div class="shot">
+                    <img src="./images/config-startup.png" alt="MaaNikke 设置：启动后操作选择仅启动脚本" loading="lazy" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="planb-step reveal">
+                <span class="n">3</span>
+                <div>
+                  <h4>选择启动方式（二选一）</h4>
+                  <p><b>方式一 · 手动直接运行：</b>右键以<b>管理员身份</b>运行 <code>autoMaaNikke.bat</code>（非管理员会直接提示并退出）。</p>
+                  <p><b>方式二 · 定时自动化</b>（通过 Windows 任务计划程序）：</p>
+                  <ol class="mini-steps">
+                    <li>打开「任务计划程序」（开始 → Windows 管理工具 → 任务计划程序），点击 <b>创建基本任务</b>。</li>
+                    <li>填写名称 → 勾选 <b>每天</b> → 设定希望运行的时间 → 选择 <b>启动程序</b>。</li>
+                    <li>点击「浏览」，选择解压后文件夹内的 <code>autoMaaNikke.bat</code> → 完成。</li>
+                    <li>右键刚创建的任务 →「属性」→ 勾选 <b>「使用最高权限运行」</b>（必须，否则脚本会因权限不足直接退出）。</li>
+                  </ol>
+                  <div class="shots-row">
+                    <figure>
+                      <div class="shot"><img src="./images/task-admin.png" alt="右键以管理员身份运行" loading="lazy" /></div>
+                      <figcaption>管理员身份运行</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="shot"><img src="./images/task-create.png" alt="任务计划程序：创建基本任务" loading="lazy" /></div>
+                      <figcaption>创建基本任务</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="shot"><img src="./images/task-property.png" alt="任务属性：勾选使用最高权限运行" loading="lazy" /></div>
+                      <figcaption>勾选最高权限运行</figcaption>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 脚本详解 -->
+            <div class="script-details reveal">
+              <details class="script-card">
+                <summary>
+                  <span class="fn">autoMaaNikke.bat</span>
+                  <span class="role">一键全流程入口</span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </summary>
+                <div class="script-body">
+                  <p><b>使用方式：</b>右键以管理员身份运行（非管理员会直接提示并退出）。执行流程：</p>
+                  <ol>
+                    <li>校验管理员权限；</li>
+                    <li>启动 <code>startnikke.ahk</code>，等待 60 秒让游戏加载；</li>
+                    <li>之后每 10 秒检查一次 <code>nikke.exe</code> 进程：若游戏没在运行，重新调用 <code>startnikke.ahk</code> 再拉一次；</li>
+                    <li>确认游戏运行后，启动 <code>MaaNikke.exe</code>，等待 60 秒让其加载；</li>
+                    <li>之后每 10 秒守候 <code>MaaNikke.exe</code>：进程仍在则继续等待，进程退出（任务执行完毕自动关闭）则脚本结束。</li>
+                  </ol>
+                  <p>脚本不会主动杀游戏进程；游戏与 GUI 的关闭依赖 GUI 的「结束后操作」设置（见上方步骤 2）。</p>
+                </div>
+              </details>
+
+              <details class="script-card">
+                <summary>
+                  <span class="fn">autoMaaNikke.py</span>
+                  <span class="role">bat 的 Python 等价版</span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </summary>
+                <div class="script-body">
+                  <p>行为与 <code>autoMaaNikke.bat</code> <b>完全一致</b>（管理员校验 → ahk 拉起游戏并轮询 → 守候 MaaNikke.exe 退出），区别仅在于：</p>
+                  <ul>
+                    <li>进程名为精确匹配（bat 是子串匹配），判定更严谨；</li>
+                    <li>供只接受 <code>.py</code> 脚本的第三方任务调度器（如 OneDragon ScriptChainer）接入任务链。</li>
+                  </ul>
+                  <p><b>使用方式：</b>在管理员权限的终端中运行，或直接由你的调度器调用。普通双击 / 任务计划场景请优先使用 bat。</p>
+                  <pre class="codeblock"><code><span class="k">python</span> autoMaaNikke.py</code></pre>
+                </div>
+              </details>
+
+              <details class="script-card">
+                <summary>
+                  <span class="fn">startnikke.ahk</span>
+                  <span class="role">游戏启动脚本 · 一般由 bat / py 自动调用</span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </summary>
+                <div class="script-body">
+                  <p>也可双击单独运行来手动拉起游戏。工作流程：</p>
+                  <ol>
+                    <li><b>游戏已在运行</b>：不做任何启动动作，仅补齐 <code>launcher_cache.txt</code> 路径缓存后静默退出；</li>
+                    <li><b>定位 WeGame 启动器</b>，按优先级依次尝试：读取 <code>launcher_cache.txt</code> 缓存（秒开）→ 从运行中的进程路径反查 → 遍历本地硬盘按目录关键字（nikke / 胜利女神等）搜索 → 都失败则<b>弹窗提示</b>，此时在 WeGame 中手动启动一次游戏再点「确定」，脚本检测到后自动记下路径（5 分钟超时）；</li>
+                    <li><b>拉起游戏</b>：打开启动器 → 把 WeGame 窗口固定到左上角 1600×900 → 按比例位置点击「启动」按钮 → 等待 <code>nikke.exe</code> 出现。点击最多重试 3 次（每次等待 15 秒），整轮失败重启启动器再来一轮（最多 2 轮）；检测到「错误 / 更新失败 / 网络异常」弹窗时退出并弹<b>红色托盘提示</b>，需人工处理；</li>
+                    <li>启动成功或彻底失败后脚本自动退出，结果由托盘气泡提示（蓝色 = 一般提示，红色 = 需要人工介入）。</li>
+                  </ol>
+                  <p><b>关于 <code>launcher_cache.txt</code>：</b>首次定位成功后自动保存启动器路径，之后秒级命中。若移动 / 重装了游戏或缓存路径失效，直接<b>删除该文件</b>即可，下次运行自动重建。</p>
+                  <p><b>高级 · 脚本可调参数</b>（一般无需修改，WeGame 界面大改版时才需要）：打开 <code>startnikke.ahk</code> 顶部的「配置区」调整。</p>
+                  <div class="table-wrap" style="margin-top: 12px; box-shadow: none">
+                    <table class="data">
+                      <thead>
+                        <tr><th>参数</th><th>默认值</th><th>含义</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr><td><code>LAUNCHER_W</code> / <code>LAUNCHER_H</code></td><td>1600 / 900</td><td>固定 WeGame 窗口的尺寸（WeGame 最小窗口即 1600×900，勿改小）</td></tr>
+                        <tr><td><code>BTN_RATIO_X</code> / <code>BTN_RATIO_Y</code></td><td>0.85 / 0.93</td><td>「启动」按钮中心相对窗口宽 / 高的比例，<b>WeGame 布局改版点不到按钮时调这两个值</b></td></tr>
+                        <tr><td><code>MAX_RETRIES</code></td><td>3</td><td>每轮内点击「启动」的重试次数</td></tr>
+                        <tr><td><code>WAIT_TIME</code></td><td>15000</td><td>每次点击后等待游戏进程出现的毫秒数</td></tr>
+                        <tr><td><code>MAX_LAUNCHER_RETRIES</code></td><td>2</td><td>启动器整体重启的轮数</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </details>
+
+              <details class="script-card">
+                <summary>
+                  <span class="fn">DependencySetup_依赖库安装_win.bat</span>
+                  <span class="role">运行库安装 / 修复</span>
+                  <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                </summary>
+                <div class="script-body">
+                  <p>仅当 <code>MaaNikke.exe</code> <b>无法启动</b>（闪退、报缺少 <code>VCRUNTIME*.dll</code>、.NET Runtime 相关错误）时使用：</p>
+                  <ol>
+                    <li>右键以管理员身份运行；</li>
+                    <li>脚本自动识别系统架构（x64 / x86 / ARM64），优先用 winget 安装，不可用时转为直接下载安装：Microsoft Visual C++ Redistributable 与 .NET Desktop Runtime 10.0；</li>
+                    <li>安装完成后<b>重启电脑</b>，再运行 <code>MaaNikke.exe</code>。</li>
+                  </ol>
+                </div>
+              </details>
+            </div>
+
+            <div class="final-callout reveal">
+              <h3>最终效果</h3>
+              <p>只需保持电脑开机，到设定时间后，程序将自动完成每日任务。<br />真正的解放自己，享受人生吧！</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 程序组成 ================= -->
+      <section class="section section-alt" id="files">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow">04 · 程序组成</p>
+            <h2 class="section-title">解压后都有什么</h2>
+            <p class="section-desc">与日常使用直接相关的文件一览，看懂每个文件的角色，出问题时不慌。</p>
+          </div>
+          <div class="table-wrap reveal">
+            <table class="data">
+              <thead>
+                <tr><th>文件</th><th>类型</th><th>作用</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>MaaNikke.exe</code></td>
+                  <td><span class="badge badge-gui">GUI 主程序</span></td>
+                  <td>任务勾选 / 配置界面，每日任务的实际执行者</td>
+                </tr>
+                <tr>
+                  <td><code>autoMaaNikke.bat</code></td>
+                  <td><span class="badge badge-script">批处理脚本</span></td>
+                  <td><b>一键全流程</b>：拉起游戏 → 运行每日任务 → 守候到结束</td>
+                </tr>
+                <tr>
+                  <td><code>autoMaaNikke.py</code></td>
+                  <td><span class="badge badge-script">Python 脚本</span></td>
+                  <td><code>autoMaaNikke.bat</code> 的等价 Python 版，供只接受 <code>.py</code> 的任务调度器（如 OneDragon ScriptChainer）接入</td>
+                </tr>
+                <tr>
+                  <td><code>startnikke.ahk</code></td>
+                  <td><span class="badge badge-script">AHK 脚本</span></td>
+                  <td>自动打开 WeGame 并点击「启动」，把游戏拉起到 <code>nikke.exe</code> 运行</td>
+                </tr>
+                <tr>
+                  <td><code>DependencySetup_依赖库安装_win.bat</code></td>
+                  <td><span class="badge badge-script">批处理脚本</span></td>
+                  <td>安装 VC++ 运行库与 .NET Desktop Runtime 10（<code>MaaNikke.exe</code> 打不开时使用）</td>
+                </tr>
+                <tr>
+                  <td><code>launcher_cache.txt</code></td>
+                  <td><span class="badge badge-cache">缓存文件</span></td>
+                  <td><code>startnikke.ahk</code> 首次定位成功后自动生成的启动器路径缓存，<b>勿手动编辑</b></td>
+                </tr>
+                <tr>
+                  <td><code>interface.json</code></td>
+                  <td><span class="badge badge-config">配置文件</span></td>
+                  <td>任务清单与选项定义（GUI 启动时读取，普通用户无需改动）</td>
+                </tr>
+                <tr>
+                  <td><code>config/</code>、<code>logs/</code></td>
+                  <td><span class="badge badge-dir">目录</span></td>
+                  <td>GUI 配置与运行日志（出问题时排查用）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-amber files-note reveal">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+            <p>GitHub 仓库仅包含自定义层源码（agent / resource / interface），适合二次开发或手动更新；<b>完整程序请前往 Releases 下载</b>。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 功能一览 ================= -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="features-banner reveal">
+            <img src="./images/section-daily.jpg" alt="" loading="lazy" />
+            <div class="veil">
+              <p>从登录奖励到竞技场，从派遣到爬塔 —— 每日任务，一站全包。</p>
+            </div>
+          </div>
+
+          <div class="section-head reveal">
+            <p class="eyebrow">05 · 功能一览</p>
+            <h2 class="section-title">23 项自动化任务，按需勾选</h2>
+            <p class="section-desc">在 GUI 任务列表中勾选任务后，部分任务会展开可配置选项。按分类筛选查看：</p>
+          </div>
+
+          <div class="filter-bar reveal" id="filterBar" role="group" aria-label="按分类筛选功能">
+            <button class="filter-chip active" data-cat="all">全部</button>
+            <button class="filter-chip" data-cat="launch">启动</button>
+            <button class="filter-chip" data-cat="reward">奖励领取</button>
+            <button class="filter-chip" data-cat="shop">商店</button>
+            <button class="filter-chip" data-cat="daily">日常玩法</button>
+            <button class="filter-chip" data-cat="battle">副本挑战</button>
+            <button class="filter-chip" data-cat="base">基地养成</button>
+            <button class="filter-chip" data-cat="event">大型活动</button>
+            <span class="filter-count" id="filterCount"></span>
+          </div>
+
+          <div class="features-grid" id="featuresGrid">
+            <div class="feature-card reveal" data-cat="launch">
+              <div class="fc-top"><h3>启动游戏</h3><span class="fc-cat">启动</span></div>
+              <p class="fc-desc">游戏启动后到进入主页大厅的全流程接管。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="reward">
+              <div class="fc-top"><h3>领取登录奖励</h3><span class="fc-cat">奖励领取</span></div>
+              <p class="fc-desc">领取月卡及登录奖励。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="reward">
+              <div class="fc-top"><h3>邮件领取</h3><span class="fc-cat">奖励领取</span></div>
+              <p class="fc-desc">自动领取邮件附件奖励。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="reward">
+              <div class="fc-top"><h3>每日每周奖励领取</h3><span class="fc-cat">奖励领取</span></div>
+              <p class="fc-desc">含反叛之路的每日 / 每周奖励。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="reward">
+              <div class="fc-top"><h3>PASS 奖励领取</h3><span class="fc-cat">奖励领取</span></div>
+              <p class="fc-desc">自动领取 PASS 通行证奖励。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="shop">
+              <div class="fc-top"><h3>付费商店领取</h3><span class="fc-cat">商店</span></div>
+              <p class="fc-desc">付费商店每日 / 每周 / 每月的免费钻石。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="shop">
+              <div class="fc-top"><h3>道具商店每日购买</h3><span class="fc-cat">商店</span></div>
+              <p class="fc-desc">道具商店每日折扣商品购买。</p>
+              <p class="fc-opts"><b>可配置</b>：普通 / 躯体标签 / 废铁商店开关；竞技场通用道具开关（可细选风 / 火 / 电 / 物理 / 水代码、代码手册宝箱、企业装备熔炉）</p>
+            </div>
+            <div class="feature-card reveal" data-cat="daily">
+              <div class="fc-top"><h3>前哨防御</h3><span class="fc-cat">日常玩法</span></div>
+              <p class="fc-desc">睡醒了，自动进行前哨防御歼灭。</p>
+              <p class="fc-opts"><b>可配置</b>：是否用钻石一举歼灭（默认关，只用每日免费 1 次）；开启后可设连续歼灭次数（1–11，含免费那次）</p>
+            </div>
+            <div class="feature-card reveal" data-cat="daily">
+              <div class="fc-top"><h3>派遣公告栏</h3><span class="fc-cat">日常玩法</span></div>
+              <p class="fc-desc">自动领取、自动派遣。</p>
+              <p class="fc-note">需游戏内已解锁自动派遣。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="daily">
+              <div class="fc-top"><h3>咨询和送礼</h3><span class="fc-cat">日常玩法</span></div>
+              <p class="fc-desc">批量咨询送礼。</p>
+              <p class="fc-note">需手动咨询的 3 个妮姬请收藏至顶端。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="daily">
+              <div class="fc-top"><h3>装备升级</h3><span class="fc-cat">日常玩法</span></div>
+              <p class="fc-desc">自动升级装备。</p>
+              <p class="fc-note">无法指定装备，仓库需至少有一件未满级装备。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="daily">
+              <div class="fc-top"><h3>好友点数收取赠送</h3><span class="fc-cat">日常玩法</span></div>
+              <p class="fc-desc">好友点数自动收取与赠送。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="daily">
+              <div class="fc-top"><h3>社交点招募</h3><span class="fc-cat">日常玩法</span></div>
+              <p class="fc-desc">为完成更生馆任务和每日任务。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>模拟室</h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">一键快速模拟。</p>
+              <p class="fc-note">需已通关最后一个模拟室、解锁快速模拟。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>竞技场</h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">纯自动战斗。</p>
+              <p class="fc-opts"><b>可配置</b>：特殊竞技场只领取奖励（开启后不战斗）</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>拦截战</h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">自动拦截战。</p>
+              <p class="fc-opts"><b>可配置</b>：周一手操 Boss 战开关；特殊拦截战 Boss 选择（默认克拉肯）</p>
+              <p class="fc-note">其他 Boss 识别失败率较高，谨慎选择。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>爬塔</h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">无限之塔 + 企业塔。</p>
+              <p class="fc-opts"><b>可配置</b>：无限之塔开关及每日次数（建议别太高，会拉长耗时）；企业塔开关、是否每天打满 3 次、四个企业（朝圣者 / 超标准、泰特拉、米西利斯、极乐净土）单独开关</p>
+              <p class="fc-note">未选「打满」时，每天只按优先级爬一个开启中的企业塔（朝圣者 / 超标准 &gt; 泰特拉 &gt; 米西利斯 &gt; 极乐净土），未开启时段自动跳到下一个。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>协同作战</h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">打满三次。</p>
+              <p class="fc-note">可能不稳定，出错不影响其他每日。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>单人突击</h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">自动完成单人突击。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>联盟突袭 <span class="badge badge-beta">Beta</span></h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">不稳定，默认不勾选。</p>
+              <p class="fc-note">出错不影响其他每日。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="battle">
+              <div class="fc-top"><h3>更生馆 <span class="badge badge-warn">识别困难</span></h3><span class="fc-cat">副本挑战</span></div>
+              <p class="fc-desc">如无必要建议不勾选。</p>
+              <p class="fc-note">特定节点会弹对话，识别耗时较长属正常现象。</p>
+            </div>
+            <div class="feature-card reveal" data-cat="base">
+              <div class="fc-top"><h3>同步器和循环室</h3><span class="fc-cat">基地养成</span></div>
+              <p class="fc-desc">同步器与循环室的自动化管理。</p>
+              <p class="fc-opts"><b>可配置</b>：是否使用时间盒子道具（关闭则保持游戏内原状态）</p>
+            </div>
+            <div class="feature-card reveal" data-cat="event">
+              <div class="fc-top"><h3>限时活动</h3><span class="fc-cat">大型活动</span></div>
+              <p class="fc-desc">随版本开放的活动（如 p5、juveniledays），不定时随版本更新。</p>
+              <p class="fc-opts"><b>商店兑换暂定</b>：专票、普票、红眼盒子 2h、红眼</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 常见问题 ================= -->
+      <section class="section section-alt" id="faq">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">06 · 常见问题</p>
+            <h2 class="section-title">踩坑预警</h2>
+            <p class="section-desc">运行前看一遍，能省下不少排查时间。</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>MaaNikke.exe 双击没反应 / 报错缺运行时？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>以管理员身份运行 <code>DependencySetup_依赖库安装_win.bat</code>，它会自动安装 VC++ 运行库与 .NET Desktop Runtime 10，装完<b>重启电脑</b>再试。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>agent 启动失败 / 提示找不到 Python？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>确认安装 Python 时勾选了 <b>"Add Python to PATH"</b>；在终端执行 <code>python --version</code> 能输出版本号才行。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>startnikke.ahk 找不到启动器路径？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>按弹窗提示在 WeGame 里手动启动一次游戏，脚本检测到后会自动缓存路径；之后秒级定位。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>游戏换了安装目录后，脚本找不到游戏？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>删除 <code>launcher_cache.txt</code>，下次运行时脚本会自动重建缓存。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>WeGame 更新后点不到「启动」按钮？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>调整 <code>startnikke.ahk</code> 配置区的 <code>BTN_RATIO_X</code> / <code>BTN_RATIO_Y</code>（详见<a href="#plans">方案 B · 脚本详解</a>中的高级参数表）。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>游戏重启 / 加载期间日志刷「截图用时过长」且截图全黑？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>游戏加载期不产帧，属正常现象，进大厅后自愈，不用处理。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>任务跑到一半卡住或行为异常？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>先看游戏窗口是否被最小化 / 遮挡、画质设置是否被改动。日志在 <code>logs/</code> 目录：<code>log-*.log</code> 为 GUI 日志，<code>maafw.log</code> 为底层识别日志，<code>vision/</code> 存识别截图 —— 排查时请提供这些文件。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>可以同时运行多个 MaaNikke 实例吗？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p><b>不要</b>（例如开发版与正式版双开）—— 多实例会互踩文件锁导致异常。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>为什么必须以管理员身份运行？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>NIKKE 游戏窗口以较高权限运行，普通权限下的程序无法对其进行截图和模拟键鼠操作。请右键 <code>MaaNikke.exe</code>（或 <code>autoMaaNikke.bat</code>），选择「以管理员身份运行」。</p>
+              </div></div></div>
+            </div>
+            <div class="faq-item reveal">
+              <button class="faq-q" aria-expanded="false">
+                <span class="qmark">Q</span>首次启动很慢 / 在下载东西？
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+              </button>
+              <div class="faq-a"><div class="faq-a-inner"><div>
+                <p>首次启动 agent 时会自动安装 <code>maafw==5.10.2</code> 和 <code>Pillow</code>（需要联网；网络不佳会自动切换清华镜像源）。如果已安装其他 5.x 版本的 maafw 会直接复用，不重复安装。</p>
+              </div></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 更新日志 ================= -->
+      <section class="section" id="changelog">
+        <div class="container">
+          <div class="section-head center reveal">
+            <p class="eyebrow">07 · 更新日志</p>
+            <h2 class="section-title">持续迭代中</h2>
+          </div>
+          <div class="timeline">
+            <div class="tl-item reveal">
+              <span class="tl-tag">重大更新</span>
+              <h3>main 分支重构 · 新增 Python agent</h3>
+              <p>对齐 2.x 开发目录：<code>agent</code> / <code>resource</code> / <code>interface</code> 置于根目录，仓库仅保留自定义层源码；Python 要求放宽至 3.10+，首次启动自动安装 maafw 5.10.2 与 Pillow，支持清华镜像源；项目正式以 GPL-3.0 开源。</p>
+            </div>
+            <div class="tl-item reveal">
+              <span class="tl-tag">新增任务</span>
+              <h3>PASS 奖励、协同作战、限时活动等</h3>
+              <p>PASS 奖励领取、协同作战、限时活动等新任务上线；道具商店扩展为多商店兑换。</p>
+            </div>
+            <div class="tl-item reveal">
+              <span class="tl-tag">体验优化</span>
+              <h3>优化模拟室流程</h3>
+              <p>优化模拟室自动化流程，提升稳定性。</p>
+            </div>
+            <div class="tl-item reveal">
+              <span class="tl-tag">活动商店</span>
+              <h3>限时活动新增商店奖励领取</h3>
+              <p>暂定兑换：专票、普票、红眼盒子、红眼。</p>
+            </div>
+            <div class="tl-item reveal">
+              <span class="tl-tag">清理</span>
+              <h3>移除已结束的 beautifullshot 活动任务</h3>
+              <p>删除大型活动 beautifullshot 相关任务。</p>
+            </div>
+          </div>
+          <p class="changelog-more reveal">
+            完整更新记录请查看
+            <a href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= 页脚 ================= -->
+    <footer class="footer" id="disclaimer">
+      <div class="footer-bg"><img src="./images/footer.jpg" alt="" loading="lazy" /></div>
+      <div class="footer-veil"></div>
+      <div class="container footer-inner">
+        <div class="footer-cta reveal">
+          <h2>今天起，把每日任务<br />交给 <span class="accent">MaaNikke</span></h2>
+          <p>如果这个项目帮到了你，欢迎到 GitHub 点个 Star —— 这是对开发者最好的鼓励。</p>
+          <div class="hero-actions" style="justify-content: center">
+            <a class="btn btn-primary" href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">下载最新版 <span class="arr">→</span></a>
+            <a class="btn btn-ghost" href="https://github.com/Shinarin/MaaNikke" target="_blank" rel="noopener">GitHub 仓库</a>
+          </div>
+        </div>
+
+        <div class="footer-grid">
+          <div>
+            <h4>声明</h4>
+            <ul class="footer-disclaimer">
+              <li>本项目仅供学习与技术交流使用，禁止用于任何商业用途。</li>
+              <li>本项目与《胜利女神：NIKKE》及其开发商、发行商无任何关联，未获得官方授权或许可。</li>
+              <li>游戏内素材（图像、文字、商标等）的版权归原权利方所有，如涉及侵权请联系删除。</li>
+              <li>使用本工具产生的一切后果（包括但不限于账号异常、封禁）由使用者自行承担。</li>
+              <li>下载或使用本项目即视为同意以上条款。</li>
+            </ul>
+          </div>
+          <div>
+            <h4>相关链接</h4>
+            <ul class="footer-links">
+              <li><a href="https://github.com/Shinarin/MaaNikke" target="_blank" rel="noopener">GitHub 仓库 ↗</a></li>
+              <li><a href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">最新版下载 ↗</a></li>
+              <li><a href="https://github.com/Shinarin/MaaNikke/issues" target="_blank" rel="noopener">问题反馈 ↗</a></li>
+              <li><a href="https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe" target="_blank" rel="noopener">Python 3.13 下载 ↗</a></li>
+              <li><a href="https://www.autohotkey.com/" target="_blank" rel="noopener">AutoHotkey 2.0 ↗</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>致谢</h4>
+            <ul class="footer-links">
+              <li><a href="https://github.com/MaaXYZ/MFAAvalonia" target="_blank" rel="noopener">MFAAvalonia ↗</a></li>
+              <li><a href="https://github.com/MaaXYZ/MaaFramework" target="_blank" rel="noopener">MaaFramework ↗</a></li>
+              <li><a href="https://github.com/kqcoxn/MaaPipelineEditor" target="_blank" rel="noopener">MaaPipelineEditor ↗</a></li>
+            </ul>
+            <p style="font-size: 13px; color: rgba(255,255,255,0.6); margin: 14px 0 0">
+              衷心感谢以上开源项目与各位开发者的无私贡献。
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> MaaNikke · 基于 GPL-3.0 开源</span>
+          <span class="ai-note">页面插画为 AI 生成的 NIKKE 风格同人图，非官方素材。</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./assets/main.js" defer></script>
+  </body>
+</html>
