@@ -5,7 +5,8 @@
 ## 一、项目背景
 
 - 原站是 Vite + React 的构建产物（无源码），难以维护。
-- 本次按 [Shinarin/MaaNikke](https://github.com/Shinarin/MaaNikke) 最新 README 全部重写为手写静态页：零依赖、零构建，内容结构 = README 的章节顺序。
+- 本站为手写静态页：零依赖、零构建。内容以 [Shinarin/MaaNikke](https://github.com/Shinarin/MaaNikke) README 为主，并通过 `interface.json` 与 `resource/announcement/Changelog.md` 校对任务和版本信息。
+- 当前内容基线为 v3.0.2（2026-12-09）：完整包内置 Python 3.14.7、MaaFramework 5.14.3 / Agent 协议 8 及依赖；无需系统 Python，升级必须重新下载完整包，不再支持只替换三件套。
 - 设计方向：**粉蓝插画 · 精修**——品牌色取自 hero 插画的樱粉 × 天蓝，插画本身是页面的主角。
 
 ## 二、设计系统（assets/style.css `:root`）
@@ -33,9 +34,9 @@
 5. **02 快速上手** `#quickstart`——步骤卡 + section-daily 插画。
 6. **03 使用方案** `#plans`——方案 A/B 选项卡（`.tab`）；B 含启动链 flowchain、三个步骤、四个 `<details>` 脚本详解（含 AHK 参数表）、最终效果 callout，右侧 battle 插画卡。
 7. **04 程序组成** `#files`——文件职责表格。
-8. **05 功能一览** `#features`——23 张任务卡 + 分类筛选 chips（`data-cat`：launch / reward / shop / daily / battle / base / event），带计数。
-9. **06 常见问题** `#faq`——10 条单开手风琴。
-10. **07 更新日志** `#changelog`——沿用旧站真实条目。
+8. **05 功能一览** `#features`——24 张用户任务卡 + 分类筛选 chips（`data-cat`：launch / reward / shop / daily / battle / base / event），带计数；不含 Interface 中的 `test` 调试任务。
+9. **06 常见问题** `#faq`——10 条单开手风琴，Agent 问题按内置运行时说明处理。
+10. **07 更新日志** `#changelog`——v3.0.2 至 v2.4.1 官方发布摘要，版本与日期以用户向 Changelog 为准。
 11. **页脚**——footer.jpg 背景 + 完整声明 5 条 + 链接 + 致谢。
 
 ## 四、Hero 双人物构图（重点，改动最多）

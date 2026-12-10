@@ -6,9 +6,9 @@
     <link rel="icon" type="image/x-icon" href="./images/logo.ico" />
     <meta
       name="description"
-      content="MaaNikke —— 《胜利女神：NIKKE》国服每日任务自动化工具。基于 MaaFramework 图像识别，一键完成每日日常；配合任务计划程序，到点自动开工。免去重复操作，真正的解放自己。"
+      content="MaaNikke —— 《胜利女神：NIKKE》国服每日任务自动化工具。完整包内置 Python Agent 与运行依赖，解压即用；基于 MaaFramework 图像识别，支持手动执行与定时无人值守。"
     />
-    <title>MaaNikke · 《胜利女神：NIKKE》每日任务自动化</title>
+    <title>MaaNikke · NIKKE 日常自动化，解压即用</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -94,14 +94,14 @@
         </div>
         <div class="hero-veil"></div>
         <div class="container hero-content">          <p class="hero-eyebrow">
-            <span class="dot"></span>开源免费 · 基于 MaaFramework 图像识别
+            <span class="dot"></span>开源免费 · v3.0.2 内置完整 Agent 运行时
           </p>
           <h1 class="hero-title">
             每日任务，<br />交给 <span class="accent">MaaNikke</span>
           </h1>
           <p class="hero-sub">
-            《胜利女神：NIKKE》国服每日任务自动化工具。从登录奖励到竞技场、从派遣到爬塔
-            —— 设置一次，每天到点自动完成全部日常，从琐碎的点点点中解放出来，享受人生。
+            《胜利女神：NIKKE》国服每日任务自动化工具。完整包已内置 Python Agent 及依赖，无需配置开发环境。
+            从登录奖励到竞技场、从派遣到爬塔，也可配合任务计划程序定时开工，把重复操作交给 MaaNikke。
           </p>
           <div class="hero-actions">
             <a
@@ -114,10 +114,11 @@
             <a class="btn btn-ghost" href="#quickstart">查看使用指南</a>
           </div>
           <div class="hero-meta">
+            <span class="chip">v3.0.2 · 2026-12-09</span>
             <span class="chip">GPL-3.0 开源</span>
-            <span class="chip">WeGame 国服桌面端</span>
             <span class="chip">Windows 10 / 11（64 位）</span>
-            <span class="chip">Python 3.10+</span>
+            <span class="chip">WeGame 国服桌面端</span>
+            <span class="chip">内置 Python 3.14.7 · 无需安装</span>
           </div>
         </div>
         <div class="scroll-hint">向下滚动</div>
@@ -162,11 +163,15 @@
                 </li>
                 <li>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-                  <span><b>必须安装 Python 3.10 及以上</b>，安装时务必勾选 <b>"Add Python to PATH"</b>，否则 agent 无法启动。<a href="https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe" target="_blank" rel="noopener">下载 Python 3.13.13</a></span>
+                  <span><b>无需安装 Python 或 pip。</b>v3 完整包已内置 <b>Python 3.14.7</b>、<code>maafw==5.14.3</code>、numpy、Pillow 与 Agent 原生库，Agent 启动不会联网下载依赖。</span>
                 </li>
                 <li>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
-                  <span>首次启动 agent 会自动安装 <code>maafw==5.10.2</code> 与 <code>Pillow</code>（需要联网，网络不佳自动切换清华镜像源；已有其他 5.x 版本 maafw 会直接复用）。</span>
+                  <span>MFAA GUI 与 Agent 统一使用 <b>MaaFramework 5.14.3 / Agent 协议 8</b>，完整包已包含对应组件，无需手工替换 DLL。</span>
+                </li>
+                <li>
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  <span>系统仍需 GUI 所需的 <b>VC++ Redistributable 与 .NET Desktop Runtime 10</b>；缺少时可用 <code>DependencySetup_依赖库安装_win.bat</code> 安装。</span>
                 </li>
                 <li>
                   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
@@ -239,30 +244,31 @@
         <div class="container">
           <div class="section-head reveal">
             <p class="eyebrow">02 · 快速上手</p>
-            <h2 class="section-title">三步，十分钟搞定</h2>
+            <h2 class="section-title">三步，解压即用</h2>
             <p class="section-desc">
-              完整程序（含 GUI，解压即用）请前往 Releases 下载；GitHub 仓库仅包含自定义层源码，适合二次开发或手动更新。
+              完整程序含 GUI、Agent 和全部运行依赖，请前往 Releases 下载；GitHub 仓库提供自定义层源码，适合查看与二次开发。
             </p>
           </div>
 
           <div class="qs-steps">
             <div class="qs-step reveal">
               <p class="qs-num">1</p>
-              <h3>下载并安装</h3>
+              <h3>下载并解压完整包</h3>
               <p>
-                前往 Releases 下载最新版压缩包，解压到任意目录（建议路径不要嵌套太多层）。
-                随后安装 <b>Python 3.10+</b>，安装时务必勾选 <b>"Add Python to PATH"</b>。
+                前往 Releases 下载最新版 <b>完整 zip</b>，解压到任意目录（建议路径不要嵌套太多层）。
+                确认目录中存在 <code>python/python.exe</code>，<b>无需另行安装 Python</b>。
               </p>
               <pre class="codeblock"><code><span class="c"># 解压后的目录（节选）</span>
 MaaNikke/
 ├─ MaaNikke.exe       <span class="c">← GUI 主程序，右键管理员运行</span>
+├─ python/python.exe  <span class="c">← 内置 Agent 运行时</span>
 ├─ autoMaaNikke.bat   <span class="c">← 全自动方案入口</span>
 ├─ startnikke.ahk     <span class="c">← WeGame 拉起游戏</span>
 ├─ agent / resource / interface.json
 └─ …</code></pre>
               <div class="qs-links">
                 <a class="link-pill" href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">前往 Releases 下载 ↗</a>
-                <a class="link-pill" href="https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe" target="_blank" rel="noopener">Python 3.13 下载 ↗</a>
+                <a class="link-pill" href="#update">查看升级注意事项</a>
               </div>
             </div>
             <div class="qs-step reveal" style="--reveal-delay: 0.08s">
@@ -270,7 +276,7 @@ MaaNikke/
               <h3>完成游戏内设置</h3>
               <p>
                 程序基于图像识别工作，正确的游戏内设置是稳定运行的关键：过场动画简化、
-                画质调整、关闭动态壁纸，并<b>先手动完成过一次每日任务</b>、确认战斗模式默认开启自动。
+                画质调整、关闭动态壁纸，并<b>先手动完成过一次每日任务</b>、确认战斗模式默认开启自动，无需配置 Python 环境。
               </p>
               <p>若双击 <code>MaaNikke.exe</code> 无法启动（提示缺少 dll / 运行时），以管理员身份运行
                 <code>DependencySetup_依赖库安装_win.bat</code>，装完<b>重启电脑</b>再试。</p>
@@ -292,9 +298,12 @@ MaaNikke/
             </div>
           </div>
 
-          <div class="callout callout-blue reveal" style="margin-top: 28px">
-            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></svg>
-            <p><b>版本更新方式：</b>替换 <code>agent</code>、<code>interface.json</code>、<code>resource</code> 这三个文件即可（建议先删除原文件再复制）。</p>
+          <div class="callout callout-amber reveal" id="update" style="margin-top: 28px">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+            <div>
+              <p><b>v3.0.0 起，升级必须重新下载完整安装包。</b>不再支持只替换 <code>agent</code>、<code>interface.json</code>、<code>resource</code> 三件套。</p>
+              <p>建议完整解压到新目录，再按需迁移 <code>config/</code>。不要把旧版文件覆盖到缺少 <code>python/</code> 的目录中继续使用，以免旧运行时残留。</p>
+            </div>
           </div>
         </div>
       </section>
@@ -466,8 +475,8 @@ MaaNikke/
                     <li>进程名为精确匹配（bat 是子串匹配），判定更严谨；</li>
                     <li>供只接受 <code>.py</code> 脚本的第三方任务调度器（如 OneDragon ScriptChainer）接入任务链。</li>
                   </ul>
-                  <p><b>使用方式：</b>在管理员权限的终端中运行，或直接由你的调度器调用。普通双击 / 任务计划场景请优先使用 bat。</p>
-                  <pre class="codeblock"><code><span class="k">python</span> autoMaaNikke.py</code></pre>
+                  <p><b>使用方式：</b>在管理员权限的终端中，从程序根目录调用完整包内置的 Python。也可由调度器使用其自带的 Python 调用，脚本只使用标准库；普通双击 / 任务计划场景请优先使用 bat。</p>
+                  <pre class="codeblock"><code><span class="k">python\python.exe</span> autoMaaNikke.py</code></pre>
                 </div>
               </details>
 
@@ -549,6 +558,11 @@ MaaNikke/
                   <td>任务勾选 / 配置界面，每日任务的实际执行者</td>
                 </tr>
                 <tr>
+                  <td><code>python/</code></td>
+                  <td><span class="badge badge-config">内置运行时</span></td>
+                  <td>Python 3.14.7、maafw 5.14.3、numpy、Pillow 与 Agent 原生库；缺失时必须重新下载完整包</td>
+                </tr>
+                <tr>
                   <td><code>autoMaaNikke.bat</code></td>
                   <td><span class="badge badge-script">批处理脚本</span></td>
                   <td><b>一键全流程</b>：拉起游戏 → 运行每日任务 → 守候到结束</td>
@@ -588,7 +602,7 @@ MaaNikke/
           </div>
           <div class="callout callout-amber files-note reveal">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" /><line x1="12" y1="9" x2="12" y2="13" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
-            <p>GitHub 仓库仅包含自定义层源码（agent / resource / interface），适合二次开发或手动更新；<b>完整程序请前往 Releases 下载</b>。</p>
+            <p>GitHub 仓库提供自定义层源码（agent / resource / interface），适合查看与二次开发；<b>日常使用与版本升级请统一通过 Releases 获取完整安装包</b>。</p>
           </div>
         </div>
       </section>
@@ -605,8 +619,8 @@ MaaNikke/
 
           <div class="section-head reveal">
             <p class="eyebrow">05 · 功能一览</p>
-            <h2 class="section-title">23 项自动化任务，按需勾选</h2>
-            <p class="section-desc">在 GUI 任务列表中勾选任务后，部分任务会展开可配置选项。按分类筛选查看：</p>
+            <h2 class="section-title">24 项任务入口，按需勾选</h2>
+            <p class="section-desc">21 项日常功能，加上启动游戏与 2 个限时活动入口。勾选任务后，部分任务会展开可配置选项；按分类筛选查看：</p>
           </div>
 
           <div class="filter-bar reveal" id="filterBar" role="group" aria-label="按分类筛选功能">
@@ -711,7 +725,7 @@ MaaNikke/
               <p class="fc-desc">自动完成单人突击。</p>
             </div>
             <div class="feature-card reveal" data-cat="battle">
-              <div class="fc-top"><h3>联盟突袭 <span class="badge badge-beta">Beta</span></h3><span class="fc-cat">副本挑战</span></div>
+              <div class="fc-top"><h3>联盟突袭</h3><span class="fc-cat">副本挑战</span></div>
               <p class="fc-desc">不稳定，默认不勾选。</p>
               <p class="fc-note">出错不影响其他每日。</p>
             </div>
@@ -726,9 +740,14 @@ MaaNikke/
               <p class="fc-opts"><b>可配置</b>：是否使用时间盒子道具（关闭则保持游戏内原状态）</p>
             </div>
             <div class="feature-card reveal" data-cat="event">
-              <div class="fc-top"><h3>限时活动</h3><span class="fc-cat">大型活动</span></div>
-              <p class="fc-desc">随版本开放的活动（如 p5、juveniledays），不定时随版本更新。</p>
-              <p class="fc-opts"><b>商店兑换暂定</b>：专票、普票、红眼盒子 2h、红眼</p>
+              <div class="fc-top"><h3>限时活动 · GoddessFall</h3><span class="fc-cat">大型活动</span></div>
+              <p class="fc-desc">活动关卡自动化，与 CoinsInRush 分别作为独立任务入口；实际可用性以游戏内活动开放情况为准。</p>
+              <p class="fc-opts"><b>商店可选兑换</b>：专票、普票、红眼盒子 2h、红眼、信用点</p>
+            </div>
+            <div class="feature-card reveal" data-cat="event">
+              <div class="fc-top"><h3>限时活动 · CoinsInRush</h3><span class="fc-cat">大型活动</span></div>
+              <p class="fc-desc">支持 Story 2 关卡识别与快速战斗，快速战斗前确认关卡信息。</p>
+              <p class="fc-opts"><b>商店可选兑换</b>：专票、普票、红眼盒子 2h、红眼、信用点</p>
             </div>
           </div>
         </div>
@@ -755,11 +774,11 @@ MaaNikke/
             </div>
             <div class="faq-item reveal">
               <button class="faq-q" aria-expanded="false">
-                <span class="qmark">Q</span>agent 启动失败 / 提示找不到 Python？
+                <span class="qmark">Q</span>Agent 启动失败 / 提示找不到 python/python.exe？
                 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
               </button>
               <div class="faq-a"><div class="faq-a-inner"><div>
-                <p>确认安装 Python 时勾选了 <b>"Add Python to PATH"</b>；在终端执行 <code>python --version</code> 能输出版本号才行。</p>
+                <p>说明程序文件不完整或版本混用。请重新下载 v3.0.0 或更高版本的<b>完整安装包</b>并完整解压，不要只替换三件套，也无需安装或修复系统 Python。</p>
               </div></div></div>
             </div>
             <div class="faq-item reveal">
@@ -827,11 +846,11 @@ MaaNikke/
             </div>
             <div class="faq-item reveal">
               <button class="faq-q" aria-expanded="false">
-                <span class="qmark">Q</span>首次启动很慢 / 在下载东西？
+                <span class="qmark">Q</span>v3 完整包还需要安装 Python 或 pip 吗？
                 <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
               </button>
               <div class="faq-a"><div class="faq-a-inner"><div>
-                <p>首次启动 agent 时会自动安装 <code>maafw==5.10.2</code> 和 <code>Pillow</code>（需要联网；网络不佳会自动切换清华镜像源）。如果已安装其他 5.x 版本的 maafw 会直接复用，不重复安装。</p>
+                <p><b>不需要。</b>完整包的 <code>python/</code> 已内置 Python 3.14.7、maafw 5.14.3、numpy、Pillow 与 Agent 原生库，不依赖系统 Python、PATH 或 pip，首次启动也不会联网下载 Agent 依赖。</p>
               </div></div></div>
             </div>
           </div>
@@ -847,34 +866,34 @@ MaaNikke/
           </div>
           <div class="timeline">
             <div class="tl-item reveal">
-              <span class="tl-tag">重大更新</span>
-              <h3>main 分支重构 · 新增 Python agent</h3>
-              <p>对齐 2.x 开发目录：<code>agent</code> / <code>resource</code> / <code>interface</code> 置于根目录，仓库仅保留自定义层源码；Python 要求放宽至 3.10+，首次启动自动安装 maafw 5.10.2 与 Pillow，支持清华镜像源；项目正式以 GPL-3.0 开源。</p>
+              <span class="tl-tag">v3.0.2 · 2026-12-09</span>
+              <h3>优化 CoinsInRush Story 2 与咨询送礼</h3>
+              <p>更新 Story 2 进入与重复关卡识别，快速战斗增加关卡信息确认；补充更多咨询完成状态识别，调整送礼后的等待。</p>
             </div>
             <div class="tl-item reveal">
-              <span class="tl-tag">新增任务</span>
-              <h3>PASS 奖励、协同作战、限时活动等</h3>
-              <p>PASS 奖励领取、协同作战、限时活动等新任务上线；道具商店扩展为多商店兑换。</p>
+              <span class="tl-tag">v3.0.1 · 2026-12-07</span>
+              <h3>优化联盟突袭与限时活动</h3>
+              <p>调整联盟挑战、队伍切换与奖励领取流程，补充剩余次数、活动状态及战斗识别，任务名移除 Beta 标识；优化 CoinsInRush 与 GoddessFall 快速战斗及招募结果返回主页。</p>
             </div>
             <div class="tl-item reveal">
-              <span class="tl-tag">体验优化</span>
-              <h3>优化模拟室流程</h3>
-              <p>优化模拟室自动化流程，提升稳定性。</p>
+              <span class="tl-tag">v3.0.0 · 2026-12-02</span>
+              <h3>内置 Python Agent · 适配 CoinsInRush</h3>
+              <p>完整包内置 Python Agent 及所需依赖，无需安装系统 Python，首次启动无需联网下载 Agent 依赖；新增 CoinsInRush 活动并保留 GoddessFall 入口。优化活动商店、竞技场、前哨防御、咨询送礼、协同作战等流程，修复 Agent 日志中文乱码。</p>
             </div>
             <div class="tl-item reveal">
-              <span class="tl-tag">活动商店</span>
-              <h3>限时活动新增商店奖励领取</h3>
-              <p>暂定兑换：专票、普票、红眼盒子、红眼。</p>
+              <span class="tl-tag">v2.4.2 · 2026-11-18</span>
+              <h3>适配 GoddessFall · 优化日常稳定性</h3>
+              <p>适配 GoddessFall 活动关卡，优化单人突击、协同作战、每日商店、爬塔、竞技场与模拟室；清理过期活动与未使用的资源文件。</p>
             </div>
             <div class="tl-item reveal">
-              <span class="tl-tag">清理</span>
-              <h3>移除已结束的 beautifullshot 活动任务</h3>
-              <p>删除大型活动 beautifullshot 相关任务。</p>
+              <span class="tl-tag">v2.4.1 · 2026-10-21</span>
+              <h3>适配 LiecauseRecoil</h3>
+              <p>支持 LiecauseRecoil 活动关卡自动化；为 newflavor 补充 Hard 难度关卡识别，并扩大活动关卡号识别范围。</p>
             </div>
           </div>
           <p class="changelog-more reveal">
             完整更新记录请查看
-            <a href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">GitHub Releases</a>
+            <a href="https://github.com/Shinarin/MaaNikke/releases" target="_blank" rel="noopener">GitHub Releases</a>
           </p>
         </div>
       </section>
@@ -911,7 +930,7 @@ MaaNikke/
               <li><a href="https://github.com/Shinarin/MaaNikke" target="_blank" rel="noopener">GitHub 仓库 ↗</a></li>
               <li><a href="https://github.com/Shinarin/MaaNikke/releases/latest" target="_blank" rel="noopener">最新版下载 ↗</a></li>
               <li><a href="https://github.com/Shinarin/MaaNikke/issues" target="_blank" rel="noopener">问题反馈 ↗</a></li>
-              <li><a href="https://www.python.org/ftp/python/3.13.13/python-3.13.13-amd64.exe" target="_blank" rel="noopener">Python 3.13 下载 ↗</a></li>
+              <li><a href="https://github.com/Shinarin/MaaNikke/releases/tag/v3.0.2" target="_blank" rel="noopener">v3.0.2 更新说明 ↗</a></li>
               <li><a href="https://www.autohotkey.com/" target="_blank" rel="noopener">AutoHotkey 2.0 ↗</a></li>
             </ul>
           </div>

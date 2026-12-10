@@ -1,6 +1,6 @@
 # MaaNikke 官网（maanikke-web）
 
-[MaaNikke](https://github.com/Shinarin/MaaNikke) —— 《胜利女神：NIKKE》国服每日任务自动化工具的官方介绍站。纯手写静态页（HTML + CSS + JS），无框架、无构建步骤，内容依据主仓库最新 README 编排。
+[MaaNikke](https://github.com/Shinarin/MaaNikke) —— 《胜利女神：NIKKE》国服每日任务自动化工具的官方介绍站。纯手写静态页（HTML + CSS + JS），无框架、无构建步骤。当前内容对应主项目 v3.0.2，依据主仓库 README、`interface.json` 和用户向更新日志编排。
 
 ## 目录结构
 

@@ -147,7 +147,8 @@ pre code {
 }
 
 section[id],
-footer[id] {
+footer[id],
+#update {
   scroll-margin-top: calc(var(--nav-h) + 12px);
 }
 
